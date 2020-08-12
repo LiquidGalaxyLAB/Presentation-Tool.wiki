@@ -18,7 +18,11 @@ Because it consists of overlaying processes, the Presentation Tool can be used o
 
 ![basic structure](https://github.com/LiquidGalaxyLAB/Presentation-Tool/blob/master/docs/BASICSTRUCTURE.png)
 
-The user interface connects with the API using HTTP requests for every functionality. It access endpoints on the server ....
+The user interface is a web application and it connects with the API by HTTP requests, sending and retrieving information to the back-end endpoints. It can be opened in different devices that are in the same network (cell phones, tablets, desktops and laptops) on a simple browser. 
+
+The back-end server is located inside the master machine of the Liquid Galaxy, there is a Nodejs express http server that is connect to a MongoDB database. The API endpoints receives the requests from the web app and triggers the parser functions, that are considered the heart of the API due to the fact it controls all actions that the API performs, from CRUD operations with the presentations to managing the execution scripts that will be performing actions directly to the Liquid Galaxy's shell.
+
+Basically the 
 
 ## Use cases
 
