@@ -22,7 +22,7 @@ The user interface is a web application and it connects with the API by HTTP req
 
 The back-end server is located inside the master machine of the Liquid Galaxy, there is a Nodejs express http server that is connect to a MongoDB database. The API endpoints receives the requests from the web app and triggers the parser functions, that are considered the heart of the API due to the fact it controls all actions that the API performs, from CRUD operations with the presentations to managing the execution scripts that will be performing actions directly to the Liquid Galaxy's shell.
 
-Basically the 
+Basically the ...// continue explaining the cycle
 
 ## Use cases
 
