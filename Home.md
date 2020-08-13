@@ -8,7 +8,7 @@ Liquid Galaxy is a very powerful tool to visualize data, the elevated computing 
 
 The API idea is to empower this capability of Liquid Galaxy by proposing the execution of different types of media at the same time using multiple processing with bash.
 
-To deal with those creations, the API was developed to manage presentations. A presentation is a set of commands an user gives to the API, those commands are parsed and translated to open sets of media on specified positions, screens and time.
+To deal with those creations, the API was developed to manage presentations. A presentation is a set of commands an user gives to the API, those commands are parsed and translated to open sets of media on specified positions, screens and time. To control the time of appearance and to be able to group sets of media, the presentation is divided into slides, so users can set how long they want a certain configuration on the Liquid Galaxy screens.
 
 To help users manage the presentations, a tool was created to serve as a user interface connected directly with the API.
 
@@ -20,9 +20,13 @@ Because it consists of overlaying processes, the Presentation Tool can be used o
 
 The user interface is a web application and it connects with the API by HTTP requests, sending and retrieving information to the back-end endpoints. It can be opened in different devices that are in the same network (cell phones, tablets, desktops and laptops) on a simple browser. 
 
-The back-end server is located inside the master machine of the Liquid Galaxy, there is a Nodejs express http server that is connect to a MongoDB database. The API endpoints receives the requests from the web app and triggers the parser functions, that are considered the heart of the API due to the fact it controls all actions that the API performs, from CRUD operations with the presentations to managing the execution scripts that will be performing actions directly to the Liquid Galaxy's shell.
+The back-end server is located inside the master machine of the Liquid Galaxy, there is a Node.js express HTTP server that is connect to a MongoDB database. The API endpoints receive the requests from the web app and trigger the parser functions, that are considered the heart of the API due to the fact it controls all actions that the API performs, from CRUD operations with the presentations to managing the execution scripts that will be performing actions directly to the Liquid Galaxy's shell.
 
-Basically the ...// continue explaining the cycle
+When talking about executing a presentation for example, the users select the presentation they want on the user interface, then the id of this presentation is sent via HTTP request, it's received by the execute endpoint that retrieves the presentation from the database and triggers the execute function on the parser, that is responsible to manage the exact time and place to execute each bash media execution script. 
+
+The scripts receives all the parameters given by the API, including which LG screen should do the action and in what position, so when the action is for a slave, it auto connects to the selected slave by SSH.
+
+To make sure all parts are connected and know exactly what is happening, the control of errors and responses was highly though and is a very important part of the project. 
 
 ## Use cases
 
