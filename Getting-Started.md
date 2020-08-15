@@ -1,12 +1,66 @@
 ## Getting Started with the User Interface
 
+### Home page
+
+With the front end already installed the first view you’ll have is the **HOME PAGE**. The home page contains all the presentations created for the connected Liquid Galaxy and offers a few interactions.
+
+* On the right corner of the toolbar we have a **configuration button** that has the **“Clean Storage”** functionality. It triggers the **CLEAN** endpoint to clean the whole media storage.
+
+* On the left corner of the toolbar, if you click either the **name of the project or the logo** will be redirect to this **HOME PAGE**
+
+* The text fields give you the possibility to **filter the presentations**. They can be filtered by **name or category**
+
+Each **presentation card** has 2 main interactions: 
+
+* If you click on the **center of the card** you will trigger the **EXECUTE** endpoint and start the selected presentation on the Liquid Galaxy. The card that opens up after this interaction allows you to see some information and also to stop the execution. The **“stop”** button will trigger the **STOP** endpoint
+
+* You can click the **configure** button and it will show the options to **Export, Edit or Delete** the selected presentation
+
+* The **export button** trigger the **EXPORT** endpoint and downloads the presentation in .zip
+
+* The **edit button** sends the user to the **PRESENTATION BUILDER** to make the wanted editions
+
+* The **delete button** triggers the **DELETE** endpoint and deletes the selected presentation
+
+On the bottom right of the page it’s located the **“new presentation”** button, where you can choose between **import or create a new one**
+
+* If you choose to import, a dialog will open up and you will be asked to **submit a .zip**. The **IMPORT** endpoint is triggered.
+
+* In the other hand if you want to create a new one you will be redirected to the **PRESENTATION BUILDER**
+
+### Presentation Builder FORMAT
+
+The builder is the tool you will be using to create and edit your presentations, it has many functionalities as described below:
+The first part to be filled up is the Basic information. If you don’t fill up this part you will not be able to start creating slides
+It’s very important to select the correct number of screens you have on your Liquid Galaxy, as you may have problems if you get the number wrong
+after finishing to complete, make sure to hit save
+The second part has the slide creator
+to create the first slide just click on the new slide icon
+on the slide form you will see the options:
+fly to (use if you want to use google earth and fly somewhere)
+audio (if you want this slide to have a nice sound)
+duration (REQUIRED - the duration this slide will last)
+media (all the media this slide will use and on which screen/position it will be)
+to add new media to the slide, hit add and choose between image of video
+video only has the options to be used in one screen
+image can be put in the sharing position, meaning it can be seen in two screens or one screen
+make sure to save the slide everytime you edit it
+after saving each slides, all of them will be displayed in a list and you can edit, delete or preview it at any time
+create as many slides you want, having as many media you need. Just take note that if you create a very big presentation it will take a lot more time to be saved on the Liquid Galaxy
+Besides those two main parts, on the top of the slide creator there are three operations:
+discard (that will discard all the changes you’ve made)
+preview (that will show you the overall work you’ve done till now)
+save presentation (that will be used after you finished all your work and wants to send it to Liquid Galaxy)
+a preview is also shown before saving
+this action will trigger the CREATE and UPLOAD endpoints
+If the PRESENTATION BUILDER is called to edit a presentation, after all desired changes are made it will call the UPDATE and (if there is any new media) the UPLOAD endpoints
 
 
-## Getting Started with Swagger
+## Getting Started using Swagger API Documentation
 
+//FILL UP
 
-
-## Getting Started with Postman
+## Getting Started using Postman
 
 1. Install [Postman](https://www.postman.com/), you can either use it on the master machine or in your computer
 
@@ -15,38 +69,6 @@
 1. Configure the url with the correct **IP** and **PORT** of your Liquid Galaxy
 
 1. Also inside the repository there is a file called **presentation.json**, in the file you can see the correct way of setting up the body of your request for upload, create and update routes and also a explanation of all the parameters a presentation has.
-
-## Endpoints
-
-CREATE  [POST]
-> /presentation/create
-
-UPLOAD  [POST]
-> /storage/upload
-
-DELETE  [DELETE]
-> /presentation/delete/:id
-
-GETALL  [GET]
-> /presentation/getall
-
-UPDATE  [PATCH]
-> /presentation/update
-
-EXECUTE [GET]
-> /presentation/execute/:id
-
-STOP    [GET]
-> /presentation/stop
-
-CLEAN_STORAGE   [GET]
-> /storage/clean
-
-IMPORT  [POST]
-> /share/import
-
-EXPORT  [GET]
-> /share/export/:id
 
 ### Creating a presentation
 
@@ -95,5 +117,26 @@ To update a presentation you have two steps to follow:
 * Update the json inside the database. To do that you can use the **UPDATE** route and a json containing two main keys: 
 **id **- that holds the id of the doc you want to update
 **data **- all the fields with the new values. This section follows the same structure as the one mentioned on **CREATE**, so make sure to have the json built just like that
+
+### Import
+
+* To import a presentation will you need a **.zip** file that was generated by the API using the **EXPORT** endpoint. If you try to use any other .zip the API doesn’t guarantee it will work, as may not be correctly formatted. 
+
+* On the **IMPORT** route of the postman collection go to **Body**
+
+* Select Form data and choose the File type
+
+* There is only one field for this route that is the **presentationzip**, make sure to use this exact name
+
+* Upload the .zip
+
+* Send your request and if everything went as planned you will receive a 200
+
+### Export
+
+* To export a selected presentation use the **EXPORT** endpoint passing as a parameter the **_id ** of the presentation you want to download.
+
+* Unfortunately you cannot download the .zip directly from postman. You can only use it to see the binary data that is a .zip
+
 
 
