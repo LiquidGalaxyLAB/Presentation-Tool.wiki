@@ -54,7 +54,104 @@ It’s very important to select the **correct number of screens** you have on yo
 
 ## Getting Started using Swagger API Documentation
 
-//FILL UP
+To serve as an API documentation and as an easy testing environment to users, it was integrated to the project the [Swagger UI](https://swagger.io/). Basically swagger auto generates API documentation based on comments on the routes code. The implemented UI is located on /api-docs route, but if you try to reach to the base route /, you are redirected to /api-docs as well.
+
+On the generated HTML page, users can test each API endpoint and be able to see what are the required parameters, the models of the requests and all possible responses. The UI is more for exploratory purposes, but users can use them with no problems for long term activities if preferred. All endpoints are divided in 4 groups: demo, presentation,share and storage.
+
+### Demo
+
+Very simple to use, just click on **"Try it out"** and then **"Execute"**. This route imports a demo presentation to the server and executes it.
+
+### Presentation
+
+#### presentation/execute/{id}
+
+This route executes a presentation. Receives the **_id** as a parameter in the path. Just fill up the input with the _id and click **"execute"**
+
+#### presentation/stop
+
+Stops all the current tasks used when running a presentation. Just click **"execute"**
+
+#### presentation/getall
+
+Gets all saved presentations from the database. Click "execute" to retrieve a json containing all documents.
+
+#### presentation/create
+
+Receives a json with the structure of a presentation a creates a new presentation in the database
+
+The structure that has to be followed is shown below:
+
+```
+{
+  "id": "string",
+  "title": "string",
+  "description": "string",
+  "maxscreens": 0,
+  "category": "string",
+  "audiopath": "string",
+  "slides": [
+    {
+      "id": "string",
+      "duration": 0,
+      "audiopath": "string",
+      "flyto": "string",
+      "screens": [
+        {
+          "screennumber": 0,
+          "media": [
+            {
+              "id": "string",
+              "filename": "string",
+              "type": "string",
+              "storagepath": "string",
+              "position": "string",
+              "sharing": true,
+              "partner": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+As the presentation consists of a set of slides that contains a set of screen that contains a set of media, feel free to add as many slides, screens and media as needed, as well as omitting and adding fields. For example, when we want to open an image in only one screen specific, we have to remove the "sharing" and "partner" fields, if we don't remove them we can face problems withing the API functionality.
+
+#### presentation/delete/{id}
+
+Receives the **_id** of a presentation as parameter and deletes it from the database and from the Liquid Galaxy storage. Just fill up the input with the _id and then click **"execute"**.
+
+#### presentation/update
+
+Receives the fields of the document that needs to be updated in the database the _id of the presentation. The **data** field respects the same structure of the **presentation.json** used on **CREATE**. Complete the json and click **"execute"**.
+
+```
+{
+  "id": "string",
+  "data": {}
+}
+```
+### Share
+
+#### share/export/{id}
+
+Receives the **_id** of the presentation that needs to be exported. The presentation is exported as a .zip, but unfortunately you cannot download the file from swagger, you can only see the binary response.
+
+#### share/import
+
+Receives a .zip containing a presentation and save its content into the database and storage. It has to be in a valid format, meaning it needs to be organized inside in a way the server can understand. This format is created with the **EXPORT** endpoint, so make sure to import only presentations that were exported by that functionality.
+
+### Storage
+
+#### storage/upload
+
+Receives an array of multipart content-type media + storagepath + array of screens. Unfortunately the swagger instance only accepts one media file per time, so fill up each input with the correct information for the current media you are uploading.
+
+#### storage/clean
+
+Use this endpoint to clean up the local temporary storage of the master machine, the one that has a copy of all the media that has passed to the Liquid Galaxy instance. This action won't delete any of the presentations or harm any of them.
 
 ## Getting Started using Postman
 
