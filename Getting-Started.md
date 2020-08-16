@@ -28,32 +28,28 @@ On the bottom right of the page it’s located the **“new presentation”** bu
 
 * In the other hand if you want to create a new one you will be redirected to the **PRESENTATION BUILDER**
 
-### Presentation Builder FORMAT
+### Presentation Builder
 
 The builder is the tool you will be using to create and edit your presentations, it has many functionalities as described below:
-The first part to be filled up is the Basic information. If you don’t fill up this part you will not be able to start creating slides
-It’s very important to select the correct number of screens you have on your Liquid Galaxy, as you may have problems if you get the number wrong
-after finishing to complete, make sure to hit save
-The second part has the slide creator
-to create the first slide just click on the new slide icon
-on the slide form you will see the options:
-fly to (use if you want to use google earth and fly somewhere)
-audio (if you want this slide to have a nice sound)
-duration (REQUIRED - the duration this slide will last)
-media (all the media this slide will use and on which screen/position it will be)
-to add new media to the slide, hit add and choose between image of video
-video only has the options to be used in one screen
-image can be put in the sharing position, meaning it can be seen in two screens or one screen
-make sure to save the slide everytime you edit it
-after saving each slides, all of them will be displayed in a list and you can edit, delete or preview it at any time
-create as many slides you want, having as many media you need. Just take note that if you create a very big presentation it will take a lot more time to be saved on the Liquid Galaxy
-Besides those two main parts, on the top of the slide creator there are three operations:
-discard (that will discard all the changes you’ve made)
-preview (that will show you the overall work you’ve done till now)
-save presentation (that will be used after you finished all your work and wants to send it to Liquid Galaxy)
-a preview is also shown before saving
-this action will trigger the CREATE and UPLOAD endpoints
-If the PRESENTATION BUILDER is called to edit a presentation, after all desired changes are made it will call the UPDATE and (if there is any new media) the UPLOAD endpoints
+
+* The first part to be filled up is the **Basic information**. If you don’t fill up this part you will not be able to start creating slides
+It’s very important to select the **correct number of screens** you have on your Liquid Galaxy, as you may have problems if you get the number wrong. After finishing to complete, make sure to hit save
+
+* The second part has the slide creator to create the first slide just click on the new slide icon on the slide form you will see the options:
+* **Fly to** (use if you want to use google earth and fly somewhere)
+* **Audio** (if you want this slide to have a nice sound)
+* **Duration** (**REQUIRED** - the duration this slide will last)
+* **Media** (all the media this slide will use and on which screen/position it will be). To add new media to the slide, hit add and choose between image of video. Note video only has the options to be used in one screen. Image can be put in the sharing position, meaning it can be seen in two screens or one screen
+* Make sure to **save the slide every time** you edit it. After saving each slide, all of them will be displayed in a list and you can edit, delete or preview them at any time
+
+* Create as many slides you want, having as many media you need. Just take note that if you create a very big presentation it will take a lot more time to be saved on the Liquid Galaxy
+
+* Besides those two main parts, on the top of the slide creator there are three operations:
+* **Discard** (that will discard all the changes you’ve made)
+* **Preview** (that will show you the overall work you’ve done till now)
+* **Save presentation** (that will be used after you finished all your work and wants to send it to Liquid Galaxy). A preview is also shown before saving. This action will trigger the **CREATE** and **UPLOAD** endpoints
+
+* If the **PRESENTATION BUILDER** is called to **edit a presentation**, after all desired changes are made it will call the **UPDATE** and (if there is any new media) the **UPLOAD** endpoints
 
 
 ## Getting Started using Swagger API Documentation
@@ -84,7 +80,7 @@ If the PRESENTATION BUILDER is called to edit a presentation, after all desired 
 
 * On the  **CREATE** route on postman, you’ll need to send a json via POST containing all required information for that presentation. Again, check out the **presentation.json** file inside the repository to get more info on how to build the json
 
-* After having the json ready to go, if there is any field you won’t use, omit it. For example, if you’re not going to set up an image that will be divided in two screens, you don’t have to put the key “sharing” and “partner”.
+* After having the json ready to go, if there is any field you won’t use, omit it. For example, if you’re not going to set up an image that will be divided in two screens, you don’t have to put the key **“sharing”** and **“partner”**.
 
 * If everything goes well you’ll receive a status 201 in the response
 
@@ -94,7 +90,7 @@ You can use the **GETALL** route to retrieve all the presentations stored in the
 
 ### Execute
 
-On the **EXECUTE **route you can pass the **_id** of the presentation you want to run as a parameter on the path . If the presentation exists, you’ll receive a 202 status
+On the **EXECUTE** route you can pass the **_id** of the presentation you want to run as a parameter on the path . If the presentation exists, you’ll receive a 202 status
 
 ### Delete
 
@@ -115,8 +111,9 @@ To update a presentation you have two steps to follow:
 * Update the media, for that just use the **UPLOAD** route to send it again
 
 * Update the json inside the database. To do that you can use the **UPDATE** route and a json containing two main keys: 
-**id **- that holds the id of the doc you want to update
-**data **- all the fields with the new values. This section follows the same structure as the one mentioned on **CREATE**, so make sure to have the json built just like that
+
+**id** - that holds the id of the doc you want to update
+**data** - all the fields with the new values. This section follows the same structure as the one mentioned on **CREATE**, so make sure to have the json built just like that
 
 ### Import
 
@@ -134,7 +131,7 @@ To update a presentation you have two steps to follow:
 
 ### Export
 
-* To export a selected presentation use the **EXPORT** endpoint passing as a parameter the **_id ** of the presentation you want to download.
+* To export a selected presentation use the **EXPORT** endpoint passing as a parameter the **_id** of the presentation you want to download.
 
 * Unfortunately you cannot download the .zip directly from postman. You can only use it to see the binary data that is a .zip
 
