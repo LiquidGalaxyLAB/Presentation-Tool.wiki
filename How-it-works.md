@@ -14,15 +14,17 @@ To make sure all parts are connected and know exactly what is happening, the con
 
 ## Requisites
 
-* MongoDB Community - The database of the project to store the presentation objects in documents. MongoDB was chosen due to its NoSQL document oriented approach. As the presentation object follows the json notation, the format used by Mongo on its documents makes it easier to just get the document and use it in the Nodejs server, no extra parsers are needed as both formats are pretty similar and Javascript can deal with them pretty well. 
+* **MongoDB Community** - The database of the project to store the presentation objects in documents. MongoDB was chosen due to its NoSQL document oriented approach. As the presentation object follows the JSON notation, the format used by Mongo on its documents makes it easier to just get the document and use it in the Nodejs server, no extra parsers are needed as both BSON (used by Mongo, it is a binary data format like a JSON) and JSON formats are pretty similar and JavaScript can deal with them pretty well. 
 
-### Nodejs, npm and nodemon
+* **Nodejs, npm and nodemon** - The API was created using Nodejs together with a few important libraries like Express that helps on creating the API endpoints and serving the HTTP server. NPM comes along with Nodejs and it is used to install all the needed libraries. The nodemon tool provides real time running of the server and re-compilation, making it easier to see errors, correct them and continue execution, without having to restart the whole server.
 
-### FEH and MPV
+* **FEH and MPV** - FEH is a very light and powerfull image viewer, all images that are displayed on the Liquid Galaxy screens are displayed using this viewer. MPV is the software used to open all the videos on LG screens, just like FEH, it is a very light and powerful tool, that gives the capability of customizing the way media is shown, like removing the borders and working with geometry and aspect ration of the media.
 
-### ImageMagick
+* **ImageMagick** - Considered one of the fastest and most efficient image edition tools, Image Magick is used on this project in several ways. From cutting the images that are going to be in shared screens to identifying image formats, resolution and so on.
 
-### 
+* **Vuejs** - The whole front-end was developed using the Vuejs framework. It was chosen due to its very powerful and easy way to integrate HTML, CSS and JavaScript code. As well for the very useful State Management system called Vuex. Managing the states of the data was something very difficult to do when creating a presentation for example, as many things need to be considered when building the presentation JSON and uploading all media to the correct spots, Vuex was a huge game changer to help deal with all those difficulties. Another very important consideration for choosing Vuejs is because it creates its own server, so using a simple command on the terminal and we have it already up and ready to use.
+
+* **Vuetify** - Working with pure HTML and CSS can be very challenging when we want to make very beautiful UI components in a short amount of time. Vuetify is a plugin that has a catalog of material design based components that can be used in Vue projects. With a nice grid system and different small components, like cards, buttons, etc.
 
 ## How it works: API
 
