@@ -2,7 +2,7 @@
 
 ### Home page
 
-With the front end already installed the first view you’ll have is the **HOME PAGE**. The home page contains all the presentations created for the connected Liquid Galaxy and offers a few interactions.
+With the front end already installed the first view you’ll have is the **HOME PAGE**. The home page contains all the presentations created for the connected Liquid Galaxy and offers a few interactions
 
 * On the right corner of the toolbar we have a **configuration button** that has the **“Clean Storage”** functionality. It triggers the **CLEAN** endpoint to clean the whole media storage.
 
