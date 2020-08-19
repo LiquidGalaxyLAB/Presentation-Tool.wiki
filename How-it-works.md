@@ -48,5 +48,26 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean sit amet blandit
 
 ## How it works: Liquid Galaxy
 
+### Connection
+
+When talking about communicating to a Liquid Galaxy the first thing that needs to be reminded is the fact that it has its own internal network. It’s very important to know this connection exists and that it is the responsible to maintain the connection between the master machine and all the slaves, sending and receiving packets every time something changes on Google Earth. This internal network is created by the install.sh located inside the github repository, alongside other SSH configurations, to make all the paths open to communicate between the nodes. 
+
+As Liquid Galaxy follows the master-slave concept, the master node is meant to be responsible to delegate work to the slaves, and be “the leader”. Because of that when you want to access Liquid Galaxy from a computer that is not part of the cluster, the best practice is to communicate directly to the master machine, and then ask the master to send data to the slaves.
+
+When talking about data types that are used within LG, Google Earth works with a markup language called KML. The Keyhole Markup Language is markup language based on XML that is used to display geographical notation, like creating placemarks, drawing shapes and uploading 3D models. To control the data between master-slaves, there is configuration setted called viewsync. Inside the drivers.ini file, the viewsync is activated and configured inside master and slaves to tell who is the master machine, who are the slaves and the number of offset they use and also links the controls and send packets to the slaves when the center coordinates move inside master, so the slaves can follow the same center coordinate and keep on synched.
+
+Other types of data can also be used on LG, since it is installed in a UBUNTU operating system, basically any type of data can be displayed there. We can have as an example the game Pong (located inside the Github repository), which consists of a client-server application and the data sent between the master and slaves are transferred using a technology called socket.io. What it sends is basically text, to update some part of the graphical, to sync everything together. 
+
+There are two main ways to communicate externally with a LG: via SSH or using an API.
+SSH is network protocol that allows users to access and manage servers remotely using the internet. On LG we use this technology by having a computer in the same network as the cluster, and establishing a connection using SSH commands and the IP address of the master node, with that, we’re able to access directly a terminal inside the master node. It is also possible to send files and folders using this protocol, making it a very easy and powerful way of communication.
+
+Using an API to communicate to LG is a little bit different from the SSH method. Basically it’ll have an API that would be waiting for requests on the master machine IP in a specified port. When a HTTP request is done, the API is supposed to handle it by sending a response and if it’s possible to continue, execute what was requested in the master machine and delegate the jobs to the slaves. As it is an API, we can add logic to the executed commands, it gives more freedom than via SSH when thinking about implementing more difficult logics. 
+
+With all that explained, this project uses the API method to communicate with the Liquid Galaxy from a external device, due to the fact that different execution logics based on users choice are made. The web application sends HTTP requests to the server located inside the master, that will contain the media and the instructions, like to which node the media will be displayed, for example. Then, it uses the SSH protocol, so the master can talk to the slaves, send them what they need and tell them what to do. 
+
+As the project API is specifically to execute different scripts on LG the best idea is to put it inside the master machine. If the API is located in a different computer (like a side server), it will make a unnecessary challenge to do all the tasks via SSH, as I would be having to send media and scripts every time a user wants an action to be done, making the process too slow and not efficient.
+
+### Fly to
+
 ## How it works: User Interface
 
