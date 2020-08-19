@@ -46,6 +46,10 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean sit amet blandit
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean sit amet blandit nisl, vel mollis tellus. Ut a augue odio. Suspendisse potenti. Suspendisse potenti. Curabitur porta nunc nec massa porta semper. Aenean porttitor et sapien non auctor. Phasellus sed lobortis quam. Aenean egestas euismod urna ut congue. Nunc ornare orci massa, non dapibus ex pretium sit amet. Sed tincidunt enim risus, sit amet porttitor tortor consequat quis. Nam at efficitur lacus, quis tempus elit. Nulla faucibus turpis vitae dolor volutpat, a pretium ligula suscipit. Donec at ante at neque sodales fringilla.
 
+## How it works: User Interface
+
+
+
 ## How it works: Liquid Galaxy
 
 ### Connection
@@ -69,5 +73,16 @@ As the project API is specifically to execute different scripts on LG the best i
 
 ### Fly to
 
-## How it works: User Interface
+The fly to functionality or “query” as known by others, consists of writing a file inside the /tmp folder. This file is consumed by Google Earth that uses the data inside it to perform an action.
+
+To use this functionality you need to go to /tmp directory on the master and create a file called query.txt. It has to be this name exactly or it won’t be consumed.
+
+The API uses npm library FS to write the file in the correct place using the search tag, so the final file ends with something like this for example:
+
+```
+search=Brasil
+```
+
+This means it will search on Google Earth the location of Brasil and display it with a Placemark.
+
 
