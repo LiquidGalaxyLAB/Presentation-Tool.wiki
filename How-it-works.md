@@ -149,9 +149,9 @@ Upload media has also a very important format that has to be followed. Below the
 
 MongoDB is divided into dbs, those dbs have collections a collection has a document. A db can have many collections and a collection can have many documents. This project is organized as follows:
 
-**presentationsDB** - the main database
-**presentations** - the collection that will store all the documents (this is inside the presentationsDB)
-**[auto-generated _id] - a document where a presentation is stored
+* **presentationsDB** - the main database
+* **presentations** - the collection that will store all the documents (this is inside the presentationsDB)
+* **[auto-generated-id]** - a document where a presentation is stored
 
 To facilitate crud operations with the database, a Mongoose schema was set up. The document schema is presented bellow:
 
