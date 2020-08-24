@@ -277,6 +277,12 @@ The following programs have to be installed in your computer:
 * [Nodejs](https://nodejs.org/en/)
 * [NPM](https://www.npmjs.com/get-npm)
 
+You will also need the Vue CLI. Install it by using the command below or by following the [official docs](https://cli.vuejs.org/guide/installation.html)
+
+```
+sudo npm install -g @vue/cli
+```
+
 #### Install
 
 1. Copy the whole */frontend* directory from the project repository to the other computer
@@ -284,6 +290,8 @@ The following programs have to be installed in your computer:
 3. Inside */presentation-tool* directory run ```npm install``` to install all the project dependencies in your computer
 
 #### Configure the environment variables
+
+**IMPORTANT:** The environments variables are very important for the functionality of the User interface. If any changes were made in the computer, either renamed/moved directories or change of IP addresses and ports, make sure to ALWAYS update you .env file with the new configuration, as it won't be updated by its own.
 
 Create the environment variables needed for the project to connect the interface with the API that is running on the Liquid Galaxy
 
@@ -316,6 +324,8 @@ No pre requisites are needed to be installed in this case, as the master machine
 2. Inside */presentation-tool* directory run ```npm install``` to install all the project dependencies in the master computer
 
 #### Configure the environment variables
+
+**IMPORTANT:** The environments variables are very important for the functionality of the User interface. If any changes were made in the computer, either renamed/moved directories or change of IP addresses and ports, make sure to ALWAYS update you .env file with the new configuration, as it won't be updated by its own.
 
 Create the environment variables needed for the project to connect the interface with the API that is running on the Liquid Galaxy
 
