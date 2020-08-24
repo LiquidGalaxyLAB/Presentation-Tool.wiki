@@ -166,10 +166,6 @@ PresentationSchema = new mongoose.Schema({
 })
 ```
 
-## How it works: User Interface
-
-
-
 ## How it works: Liquid Galaxy
 
 ### Connection
