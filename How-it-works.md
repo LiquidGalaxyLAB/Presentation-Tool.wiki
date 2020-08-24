@@ -28,9 +28,37 @@ To make sure all parts are connected and know exactly what is happening, the con
 
 ## How it works: API
 
-### Endpoints and router
+### Endpoints
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean sit amet blandit nisl, vel mollis tellus. Ut a augue odio. Suspendisse potenti. Suspendisse potenti. Curabitur porta nunc nec massa porta semper. Aenean porttitor et sapien non auctor. Phasellus sed lobortis quam. Aenean egestas euismod urna ut congue. Nunc ornare orci massa, non dapibus ex pretium sit amet. Sed tincidunt enim risus, sit amet porttitor tortor consequat quis. Nam at efficitur lacus, quis tempus elit. Nulla faucibus turpis vitae dolor volutpat, a pretium ligula suscipit. Donec at ante at neque sodales fringilla.
+CREATE  [POST]
+> /presentation/create
+
+UPLOAD  [POST]
+> /storage/upload
+
+DELETE  [DELETE]
+> /presentation/delete/:id
+
+GETALL  [GET]
+> /presentation/getall
+
+UPDATE  [PATCH]
+> /presentation/update
+
+EXECUTE [GET]
+> /presentation/execute/:id
+
+STOP    [GET]
+> /presentation/stop
+
+CLEAN_STORAGE   [GET]
+> /storage/clean
+
+IMPORT  [POST]
+> /share/import
+
+EXPORT  [GET]
+> /share/export/:id
 
 ### Parser structure
 
