@@ -3,3 +3,4 @@
 * [Getting Started](https://github.com/LiquidGalaxyLAB/Presentation-Tool/wiki/Getting-Started)
 * [How it works](https://github.com/LiquidGalaxyLAB/Presentation-Tool/wiki/How-it-works)
 * [Issues and contribution](https://github.com/LiquidGalaxyLAB/Presentation-Tool/wiki/Issues-and-Contribution)
+* [Extra content produced during GSOC 2020](https://github.com/LiquidGalaxyLAB/Presentation-Tool/wiki/Extra-content-produced-during-GSOC-2020)
